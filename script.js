@@ -1,7 +1,7 @@
 
 const SHIPPING_FEE = 50;
 
-const WEBHOOK_URL = "https://bm-flow.app.n8n.cloud/webhook-test/8cf86204-f286-4fc9-90f1-dcc17045df5f";
+const WEBHOOK_URL = "https://bm-flow.app.n8n.cloud/webhook/8cf86204-f286-4fc9-90f1-dcc17045df5f";
 
 const PRODUCTS = [
     {
