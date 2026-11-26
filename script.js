@@ -1,4 +1,7 @@
+
 const SHIPPING_FEE = 50;
+
+const WEBHOOK_URL = "https://bm-flow.app.n8n.cloud/webhook-test/8cf86204-f286-4fc9-90f1-dcc17045df5f";
 
 const PRODUCTS = [
     {
@@ -6,18 +9,18 @@ const PRODUCTS = [
         name: "Black",
         price: 125,
         image: "images/koj-tee-black.jpg",
-        alt: "تيشيرت Koj أسود بقصة  وخياطة منحنية وشعار ذهبي"
+        alt: "تيشيرت Koj أسود بقصة وخياطة منحنية وشعار ذهبي"
     },
     {
         id: "koj-white",
-        name: " White",
+        name: "White",
         price: 125,
         image: "images/koj-tee-white.jpg",
         alt: "تيشيرت Koj أبيض بقصة بوكسي وخياطة منحنية وشعار Koj"
     },
     {
         id: "koj-olive",
-        name: "Black",
+        name: "Olive",
         price: 125,
         image: "images/koj-tee-olive.jpg",
         alt: "تيشيرت Koj زيتي بقصة أوفرسايز وخياطة منحنية"
@@ -111,6 +114,7 @@ function renderProducts() {
 
 function fillGovernorates() {
     const select = els.form.governorate;
+
     GOVERNORATES.forEach((name) => {
         const option = document.createElement("option");
         option.value = name;
@@ -124,6 +128,7 @@ function addToCart(productId, size, qty) {
     if (!product) return;
 
     const existing = findCartItem(productId, size);
+
     if (existing) {
         existing.qty = Math.min(10, existing.qty + qty);
     } else {
@@ -136,12 +141,17 @@ function addToCart(productId, size, qty) {
             qty
         });
     }
+
     renderCart();
 }
 
 function updateQty(index, delta) {
     cart[index].qty += delta;
-    if (cart[index].qty < 1) cart.splice(index, 1);
+
+    if (cart[index].qty < 1) {
+        cart.splice(index, 1);
+    }
+
     renderCart();
 }
 
@@ -161,6 +171,7 @@ function renderCart() {
     }
 
     document.getElementById("order-now").disabled = false;
+
     els.cartItems.innerHTML = cart.map((item, index) => `
         <div class="cart-item">
             <img src="${item.image}" alt="${item.name}">
@@ -179,10 +190,20 @@ function renderCart() {
     `).join("");
 
     const summaryHtml = `
-        <div class="summary-row"><span>المجموع الفرعي</span><span>${money(subtotal())}</span></div>
-        <div class="summary-row"><span>الشحن</span><span>${money(shipping())}</span></div>
-        <div class="summary-row total"><span>الإجمالي</span><span>${money(grandTotal())}</span></div>
+        <div class="summary-row">
+            <span>المجموع الفرعي</span>
+            <span>${money(subtotal())}</span>
+        </div>
+        <div class="summary-row">
+            <span>الشحن</span>
+            <span>${money(shipping())}</span>
+        </div>
+        <div class="summary-row total">
+            <span>الإجمالي</span>
+            <span>${money(grandTotal())}</span>
+        </div>
     `;
+
     els.cartSummary.innerHTML = summaryHtml;
     els.checkoutTotals.innerHTML = summaryHtml;
 }
@@ -196,6 +217,7 @@ function openCart() {
 function closeCart() {
     els.drawer.classList.remove("open");
     els.drawer.setAttribute("aria-hidden", "true");
+
     if (els.checkoutModal.hidden && els.confirmModal.hidden) {
         els.overlay.hidden = true;
     }
@@ -203,6 +225,7 @@ function closeCart() {
 
 function openCheckout() {
     if (!cart.length) return;
+
     closeCart();
     els.overlay.hidden = false;
     els.checkoutModal.hidden = false;
@@ -224,6 +247,7 @@ function validateForm() {
 
     [fullName, phone, address, governorate].forEach((field) => {
         field.classList.remove("invalid");
+
         if (!field.value.trim()) {
             field.classList.add("invalid");
             valid = false;
@@ -231,6 +255,7 @@ function validateForm() {
     });
 
     const phoneError = document.querySelector('[data-error-for="phone"]');
+
     if (!isValidEgyptianPhone(phone.value)) {
         phone.classList.add("invalid");
         phoneError.textContent = "أدخل رقم مصري صحيح مثل 01012345678";
@@ -247,9 +272,28 @@ function makeOrderId() {
     return `KOJ-${stamp}`;
 }
 
-function completeOrder() {
+// Send the order to n8n
+async function sendOrderToN8n(order) {
+    const response = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(order)
+    });
+
+    if (!response.ok) {
+        throw new Error(`Webhook error: ${response.status}`);
+    }
+
+    return true;
+}
+
+// Complete the order after successful webhook delivery
+async function completeOrder() {
     const data = new FormData(els.form);
-    lastOrder = {
+
+    const order = {
         id: makeOrderId(),
         name: data.get("fullName"),
         phone: data.get("phone"),
@@ -259,26 +303,61 @@ function completeOrder() {
         items: cart.map((item) => ({ ...item })),
         subtotal: subtotal(),
         shipping: shipping(),
-        total: grandTotal()
+        total: grandTotal(),
+        createdAt: new Date().toISOString(),
+        source: "Koj Store"
     };
 
-    els.orderId.textContent = lastOrder.id;
-    els.orderSummary.innerHTML = `
-        <p><strong>${lastOrder.name}</strong> · ${lastOrder.phone}</p>
-        <p>${lastOrder.governorate} — ${lastOrder.address}</p>
-        <p>الدفع: ${lastOrder.payment}</p>
-        <hr style="margin:10px 0;border:0;border-top:1px solid #e7e1d8">
-        ${lastOrder.items.map((item) => `<p>${item.name} / ${item.size} × ${item.qty} — ${money(item.price * item.qty)}</p>`).join("")}
-        <p>شحن: ${money(lastOrder.shipping)}</p>
-        <p><strong>الإجمالي: ${money(lastOrder.total)}</strong></p>
-    `;
+    const submitButton = els.form.querySelector('[type="submit"]');
 
-    cart.length = 0;
-    renderCart();
-    els.checkoutModal.hidden = true;
-    els.form.reset();
-    els.confirmModal.hidden = false;
-    els.overlay.hidden = false;
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "جاري إرسال الطلب...";
+    }
+
+    try {
+        await sendOrderToN8n(order);
+
+        lastOrder = order;
+
+        els.orderId.textContent = lastOrder.id;
+
+        els.orderSummary.innerHTML = `
+            <p><strong>${lastOrder.name}</strong> · ${lastOrder.phone}</p>
+            <p>${lastOrder.governorate} — ${lastOrder.address}</p>
+            <p>الدفع: ${lastOrder.payment}</p>
+            <hr style="margin:10px 0;border:0;border-top:1px solid #e7e1d8">
+            ${lastOrder.items.map((item) => `
+                <p>
+                    ${item.name} / ${item.size} × ${item.qty}
+                    — ${money(item.price * item.qty)}
+                </p>
+            `).join("")}
+            <p>شحن: ${money(lastOrder.shipping)}</p>
+            <p><strong>الإجمالي: ${money(lastOrder.total)}</strong></p>
+        `;
+
+        cart.length = 0;
+        renderCart();
+
+        els.checkoutModal.hidden = true;
+        els.form.reset();
+        els.confirmModal.hidden = false;
+        els.overlay.hidden = false;
+
+    } catch (error) {
+        console.error("Order submission failed:", error);
+
+        alert(
+            "تعذر إرسال الطلب حالياً. طلبك لم يتم تسجيله، حاول مرة أخرى."
+        );
+
+    } finally {
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = "تأكيد الطلب";
+        }
+    }
 }
 
 function closeConfirm() {
@@ -289,7 +368,11 @@ function closeConfirm() {
 function productAction(card) {
     const id = card.dataset.id;
     const size = card.querySelector(".size-select").value;
-    const qty = Math.max(1, Number(card.querySelector(".qty-input").value) || 1);
+    const qty = Math.max(
+        1,
+        Math.min(10, Number(card.querySelector(".qty-input").value) || 1)
+    );
+
     return { id, size, qty };
 }
 
@@ -304,11 +387,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("open-cart").addEventListener("click", openCart);
     document.getElementById("close-cart").addEventListener("click", closeCart);
+
     document.getElementById("overlay").addEventListener("click", () => {
         closeCart();
         closeCheckout();
         closeConfirm();
     });
+
     document.getElementById("close-checkout").addEventListener("click", closeCheckout);
     document.getElementById("close-confirm").addEventListener("click", closeConfirm);
     document.getElementById("order-now").addEventListener("click", openCheckout);
@@ -316,6 +401,7 @@ document.addEventListener("DOMContentLoaded", () => {
     els.grid.addEventListener("click", (event) => {
         const card = event.target.closest(".product-card");
         if (!card) return;
+
         const { id, size, qty } = productAction(card);
 
         if (event.target.classList.contains("add-cart")) {
@@ -331,20 +417,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
     els.cartItems.addEventListener("click", (event) => {
         if (event.target.dataset.qty !== undefined) {
-            updateQty(Number(event.target.dataset.qty), Number(event.target.dataset.delta));
+            updateQty(
+                Number(event.target.dataset.qty),
+                Number(event.target.dataset.delta)
+            );
         }
+
         if (event.target.dataset.remove !== undefined) {
             removeItem(Number(event.target.dataset.remove));
         }
     });
 
-    els.form.addEventListener("submit", (event) => {
+    els.form.addEventListener("submit", async (event) => {
         event.preventDefault();
+
         if (!cart.length) {
             closeCheckout();
             openCart();
             return;
         }
-        if (validateForm()) completeOrder();
+
+        if (validateForm()) {
+            await completeOrder();
+        }
     });
 });
