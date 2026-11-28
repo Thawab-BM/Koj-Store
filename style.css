@@ -1,3 +1,38 @@
+
+/* =========================================
+   KOJ STORE — PREMIUM FASHION DESIGN
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --bg: #f7f5f1;
+    --ink: #171717;
+    --muted: #77716a;
+    --card: #ffffff;
+
+    --accent: #a78350;
+    --accent-dark: #806039;
+    --accent-light: #d7bd96;
+
+    --dark: #151515;
+    --dark-soft: #222222;
+
+    --danger: #b42318;
+    --success: #067647;
+
+    --line: #e9e4dc;
+
+    --shadow-sm: 0 4px 15px rgba(0,0,0,.05);
+    --shadow: 0 12px 35px rgba(0,0,0,.08);
+    --shadow-hover: 0 20px 45px rgba(0,0,0,.13);
+
+    --radius: 14px;
+    --transition: .3s ease;
+}
+
+/* RESET */
+
 *,
 *::before,
 *::after {
@@ -6,27 +41,17 @@
     padding: 0;
 }
 
-:root {
-    --bg: #f6f4f1;
-    --ink: #161616;
-    --muted: #6b645c;
-    --card: #ffffff;
-    --accent: #8a6a3b;
-    --accent-dark: #6e542e;
-    --danger: #b42318;
-    --line: #e7e1d8;
-    --shadow: 0 12px 32px rgba(22, 22, 22, 0.12);
-}
-
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
     background: var(--bg);
     color: var(--ink);
     min-height: 100vh;
+    line-height: 1.6;
 }
 
 img {
@@ -41,37 +66,54 @@ textarea {
     font: inherit;
 }
 
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+/* NAVBAR */
+
 .navbar {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    padding: 14px 5%;
-    background: #1a1a1a;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    padding: 17px 6%;
+    background: rgba(21,21,21,.97);
     color: #fff;
+
     position: sticky;
     top: 0;
     z-index: 40;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,.12);
+    backdrop-filter: blur(12px);
 }
 
 .logo {
     color: #fff;
     text-decoration: none;
+    font-size: 1.5rem;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: .12em;
     margin-inline-end: auto;
 }
 
 .logo span {
-    color: #d4b483;
-    font-weight: 600;
+    color: var(--accent-light);
+    font-weight: 500;
 }
 
 .nav-toggle {
     background: transparent;
     border: 0;
     color: #fff;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     cursor: pointer;
 }
 
@@ -79,83 +121,123 @@ textarea {
     display: none;
     width: 100%;
     flex-direction: column;
-    gap: 10px;
-}
-
-.nav-links.open,
-.nav-links a {
-    color: #ece8e2;
-    text-decoration: none;
+    gap: 14px;
 }
 
 .nav-links.open {
     display: flex;
 }
 
+.nav-links a {
+    color: #e9e4dc;
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 500;
+    transition: color var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--accent-light);
+}
+
 .cart-btn {
     background: var(--accent);
     color: #fff;
     border: 0;
-    border-radius: 999px;
-    padding: 8px 16px;
-    cursor: pointer;
+    border-radius: 50px;
+    padding: 10px 20px;
     font-weight: 700;
+    transition: var(--transition);
+}
+
+.cart-btn:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
 }
 
 .cart-count {
-    display: inline-block;
-    min-width: 1.4em;
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
     background: #fff;
-    color: #1a1a1a;
-    border-radius: 999px;
+    color: var(--dark);
+    border-radius: 50px;
     margin-inline-start: 6px;
-    text-align: center;
+    font-size: .8rem;
 }
 
+/* HERO */
+
 .hero {
-    min-height: 62vh;
+    min-height: 70vh;
     display: grid;
     place-items: center;
     text-align: center;
     color: #fff;
-    padding: 48px 20px;
+    padding: 80px 20px;
+
     background:
-        linear-gradient(180deg, rgba(12, 12, 12, 0.62), rgba(12, 12, 12, 0.78)),
-        url("images/koj-tee-black.jpg") center 20% / cover no-repeat;
+        linear-gradient(
+            180deg,
+            rgba(10,10,10,.48),
+            rgba(10,10,10,.82)
+        ),
+        url("images/koj-tee-black.jpg") center 25% / cover no-repeat;
+
+    position: relative;
+    overflow: hidden;
 }
 
 .hero-kicker {
-    letter-spacing: 0.18em;
-    font-size: 0.75rem;
-    color: #d4b483;
-    margin-bottom: 10px;
+    letter-spacing: .25em;
+    font-size: .78rem;
+    color: var(--accent-light);
+    font-weight: 700;
+    margin-bottom: 18px;
 }
 
 .hero h1 {
-    font-size: clamp(1.8rem, 6vw, 3rem);
-    margin-bottom: 12px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -.02em;
 }
 
 .hero p {
-    color: #ddd6cc;
-    max-width: 32rem;
-    margin: 0 auto 22px;
+    color: #e5dfd5;
+    max-width: 520px;
+    margin: 0 auto 32px;
+    font-size: 1.05rem;
 }
 
+/* BUTTONS */
+
 .btn-primary {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     background: var(--accent);
     color: #fff;
-    border: 0;
-    border-radius: 8px;
-    padding: 12px 22px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+
+    padding: 14px 30px;
     text-decoration: none;
     font-weight: 700;
-    cursor: pointer;
+    letter-spacing: .02em;
+
+    transition: var(--transition);
 }
 
 .btn-primary:hover {
     background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(138,106,59,.25);
 }
 
 .btn-primary.full {
@@ -164,114 +246,166 @@ textarea {
 
 .btn-ghost {
     width: 100%;
-    margin-top: 8px;
-    background: #1a1a1a;
+    margin-top: 10px;
+
+    background: var(--dark);
     color: #fff;
-    border: 0;
-    border-radius: 8px;
-    padding: 10px 16px;
-    cursor: pointer;
+    border: 1px solid var(--dark);
+    border-radius: 7px;
+
+    padding: 13px 18px;
     font-weight: 700;
+
+    transition: var(--transition);
 }
+
+.btn-ghost:hover {
+    background: #333;
+}
+
+/* SECTIONS */
 
 .products-section,
 .about-section {
-    padding: 48px 5%;
+    padding: 85px 6%;
     text-align: center;
 }
 
 .products-section h2,
 .about-section h2 {
-    font-size: 1.8rem;
-    margin-bottom: 8px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 12px;
 }
 
 .section-lead,
 .about-section p {
     color: var(--muted);
-    margin-bottom: 28px;
+    margin-bottom: 42px;
+    font-size: .98rem;
 }
+
+/* PRODUCTS */
 
 .products-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 22px;
-    max-width: 1100px;
+    gap: 28px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
 .product-card {
     background: var(--card);
-    border-radius: 16px;
+    border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-sm);
     text-align: start;
-    padding-bottom: 16px;
+    padding-bottom: 20px;
+
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
 }
 
 .product-card img {
     width: 100%;
-    height: 320px;
+    height: 360px;
     object-fit: contain;
     background: #fff;
+    padding: 15px;
+
+    transition: transform .5s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.035);
 }
 
 .product-body {
-    padding: 16px 16px 0;
+    padding: 20px 20px 0;
 }
 
 .product-card h3 {
-    font-size: 1.05rem;
-    margin-bottom: 6px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 7px;
 }
 
 .price {
     color: var(--accent-dark);
+    font-size: 1.1rem;
     font-weight: 800;
-    margin-bottom: 12px;
+    margin-bottom: 18px;
 }
+
+/* SIZE & QUANTITY */
 
 .size-row,
 .qty-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: .9rem;
+    font-weight: 600;
 }
 
 .size-row select,
 .qty-row input {
     border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 8px 10px;
+    border-radius: 7px;
+    padding: 10px 12px;
     background: #fff;
+    outline: none;
+    transition: border var(--transition);
+}
+
+.size-row select:focus,
+.qty-row input:focus {
+    border-color: var(--accent);
 }
 
 .qty-row input {
-    width: 72px;
+    width: 78px;
 }
+
+/* CART OVERLAY */
 
 .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0,0,0,.55);
     z-index: 50;
+    backdrop-filter: blur(3px);
 }
+
+/* CART DRAWER */
 
 .cart-drawer {
     position: fixed;
     top: 0;
     right: 0;
-    width: min(100%, 380px);
+
+    width: min(100%, 420px);
     height: 100%;
+
     background: #fff;
     z-index: 60;
+
     transform: translateX(110%);
-    transition: transform 0.28s ease;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+
     display: flex;
     flex-direction: column;
-    padding: 20px;
+    padding: 25px;
+
+    box-shadow: -10px 0 40px rgba(0,0,0,.12);
 }
 
 .cart-drawer.open {
@@ -282,16 +416,26 @@ textarea {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--line);
+}
+
+.drawer-header h2 {
+    font-family: 'Playfair Display', Georgia, serif;
 }
 
 .icon-btn {
     border: 0;
     background: transparent;
-    font-size: 1.8rem;
-    line-height: 1;
+    font-size: 1.9rem;
     cursor: pointer;
     color: var(--muted);
+    transition: color var(--transition);
+}
+
+.icon-btn:hover {
+    color: var(--danger);
 }
 
 .cart-items {
@@ -301,35 +445,36 @@ textarea {
 
 .cart-item {
     display: grid;
-    grid-template-columns: 72px 1fr auto;
-    gap: 10px;
-    padding: 12px 0;
+    grid-template-columns: 75px 1fr auto;
+    gap: 13px;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line);
     text-align: start;
 }
 
 .cart-item img {
-    width: 72px;
-    height: 72px;
+    width: 75px;
+    height: 75px;
     object-fit: contain;
-    background: #fafafa;
+    background: #f8f7f5;
     border-radius: 8px;
 }
 
 .cart-item h4 {
-    font-size: 0.92rem;
+    font-size: .95rem;
+    margin-bottom: 4px;
 }
 
 .cart-item p {
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: .85rem;
 }
 
 .qty-controls {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-top: 6px;
+    gap: 9px;
+    margin-top: 8px;
 }
 
 .qty-controls button,
@@ -337,14 +482,19 @@ textarea {
     border: 1px solid var(--line);
     background: #fff;
     border-radius: 6px;
-    width: 28px;
-    height: 28px;
-    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    transition: var(--transition);
+}
+
+.qty-controls button:hover {
+    background: var(--dark);
+    color: #fff;
 }
 
 .remove-btn {
     width: auto;
-    padding: 0 8px;
+    padding: 0 9px;
     color: var(--danger);
     margin-top: 8px;
 }
@@ -352,34 +502,45 @@ textarea {
 .empty-msg {
     text-align: center;
     color: var(--muted);
-    margin-top: 40px;
+    margin-top: 50px;
 }
+
+/* CART SUMMARY */
 
 .cart-summary {
     border-top: 1px solid var(--line);
-    padding: 14px 0;
-    font-size: 0.95rem;
+    padding: 20px 0;
+    font-size: .95rem;
 }
 
 .summary-row {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
+    color: var(--muted);
 }
 
 .summary-row.total {
+    color: var(--ink);
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
 }
+
+/* CHECKOUT MODAL */
 
 .modal {
     position: fixed;
     inset: 0;
     z-index: 70;
+
     display: grid;
     place-items: center;
+
     padding: 16px;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0,0,0,.6);
+    backdrop-filter: blur(4px);
 }
 
 .modal[hidden],
@@ -389,33 +550,46 @@ textarea {
 
 .modal-card {
     background: #fff;
-    width: min(100%, 520px);
+    width: min(100%, 540px);
     max-height: 92vh;
     overflow: auto;
+
     border-radius: 16px;
-    padding: 20px;
+    padding: 28px;
+
+    box-shadow: var(--shadow);
 }
 
 #checkout-form {
     display: grid;
-    gap: 12px;
+    gap: 15px;
 }
 
 #checkout-form label {
     display: grid;
-    gap: 6px;
+    gap: 7px;
     text-align: start;
     font-weight: 600;
-    font-size: 0.92rem;
+    font-size: .92rem;
 }
 
 #checkout-form input,
 #checkout-form select,
 #checkout-form textarea {
+    width: 100%;
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 10px 12px;
+    padding: 12px 14px;
+    background: #fff;
+    outline: none;
     font-weight: 400;
+    transition: border var(--transition);
+}
+
+#checkout-form input:focus,
+#checkout-form select:focus,
+#checkout-form textarea:focus {
+    border-color: var(--accent);
 }
 
 #checkout-form input.invalid,
@@ -426,61 +600,81 @@ textarea {
 
 .field-error {
     color: var(--danger);
-    font-size: 0.8rem;
+    font-size: .8rem;
     font-weight: 500;
     min-height: 1em;
 }
 
+/* PAYMENT */
+
 .payment-fieldset {
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 12px;
+    padding: 15px;
     text-align: start;
+}
+
+.payment-fieldset legend {
+    font-weight: 700;
+    padding: 0 6px;
 }
 
 .radio {
     display: flex;
-    gap: 8px;
+    gap: 9px;
     align-items: center;
     font-weight: 500;
-    margin: 8px 0;
+    margin: 10px 0;
 }
+
+/* TOTALS */
 
 .checkout-totals {
     background: var(--bg);
     border-radius: 10px;
-    padding: 12px;
+    padding: 16px;
 }
+
+/* CONFIRMATION */
 
 .confirm-card {
     text-align: center;
 }
 
 .confirm-badge {
-    color: #067647;
+    color: var(--success);
     font-weight: 800;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .order-id {
-    margin: 10px 0 16px;
+    margin: 12px 0 18px;
 }
 
 .order-summary {
     text-align: start;
     background: var(--bg);
     border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 16px;
+    padding: 16px;
+    margin-bottom: 18px;
 }
 
+/* FOOTER */
+
 footer {
-    background: #111;
+    background: var(--dark);
     color: #fff;
     text-align: center;
-    padding: 20px;
-    font-size: 0.9rem;
+    padding: 30px 20px;
+    font-size: .9rem;
+    border-top: 1px solid rgba(255,255,255,.08);
 }
+
+footer p {
+    color: #bdb7ad;
+}
+
+/* TABLET */
 
 @media (min-width: 720px) {
     .nav-toggle {
@@ -490,8 +684,10 @@ footer {
     .nav-links {
         display: flex;
         flex-direction: row;
+        align-items: center;
         width: auto;
         margin-inline-end: 12px;
+        gap: 28px;
     }
 
     .products-grid {
@@ -499,13 +695,86 @@ footer {
     }
 
     .product-card img {
-        height: 360px;
+        height: 390px;
     }
 }
+
+/* DESKTOP */
 
 @media (min-width: 1024px) {
     .products-grid {
         grid-template-columns: repeat(3, 1fr);
     }
+
+    .products-section,
+    .about-section {
+        padding: 100px 7%;
+    }
 }
 
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 14px 5%;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .hero {
+        min-height: 60vh;
+        padding: 55px 18px;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .products-section,
+    .about-section {
+        padding: 60px 5%;
+    }
+
+    .products-grid {
+        gap: 22px;
+    }
+
+    .product-card img {
+        height: 300px;
+    }
+
+    .product-body {
+        padding: 16px 16px 0;
+    }
+
+    .cart-drawer {
+        padding: 18px;
+    }
+
+    .modal-card {
+        padding: 20px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
